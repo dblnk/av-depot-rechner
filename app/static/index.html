@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Altersvorsorgedepot vs. ETF</title>
+<script>(()=>{try{const choice=localStorage.getItem('theme');document.documentElement.dataset.theme=['system','dark','light','purple','forest','sage','rose','opal','navy'].includes(choice)?choice:'system'}catch{document.documentElement.dataset.theme='system'}})()</script>
+<style>
+:root{font-size:125%;color-scheme:light;--page:#f4f4f1;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#77756f;--line:#e2e1dc;--av:#2a78d6;--etf:#eb6834;--neg:#e34948;--mid:#f0efec;--sensitivity-positive:var(--av);--sensitivity-negative:var(--neg)}
+:root[data-theme="dark"]{color-scheme:dark;--page:#111110;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--mute:#97958c;--line:#33332f;--av:#3987e5;--etf:#d95926;--neg:#e66767;--mid:#383835}
+@media (prefers-color-scheme:dark){:root:not([data-theme]),:root[data-theme="system"]{color-scheme:dark;--page:#111110;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--mute:#97958c;--line:#33332f;--av:#3987e5;--etf:#d95926;--neg:#e66767;--mid:#383835}}
+:root[data-theme="purple"]{color-scheme:dark;--page:#2d2140;--card:#38284d;--ink:#fbf7ff;--ink2:#e2d9ee;--mute:#c2b2d4;--line:#6a557e;--av:#c8b3ff;--etf:#f39b79;--neg:#ff95a7;--mid:#49365e}
+:root[data-theme="forest"]{color-scheme:dark;--page:#10251d;--card:#193328;--ink:#f2fbf5;--ink2:#d2e5d8;--mute:#a9c4b2;--line:#3c5d4b;--av:#79d4a2;--etf:#f1a06d;--neg:#ff8493;--mid:#294b39}
+:root[data-theme="sage"]{color-scheme:light;--page:#edf2ec;--card:#f9fbf8;--ink:#203126;--ink2:#45594a;--mute:#65796a;--line:#ced9cf;--av:#426d58;--etf:#bd6546;--neg:#b63845;--mid:#dfe9df}
+:root[data-theme="rose"]{color-scheme:light;--page:#fff1f4;--card:#fff9fa;--ink:#3b2028;--ink2:#65444e;--mute:#81616a;--line:#ead3da;--av:#a23d65;--etf:#ca7843;--neg:#a52e4a;--mid:#f5dfe6;--sensitivity-positive:#2a78d6;--sensitivity-negative:#c23832}
+:root[data-theme="opal"]{color-scheme:light;--page:#eaf3f2;--card:#f8fcfb;--ink:#193432;--ink2:#405e5b;--mute:#607d79;--line:#c9ddda;--av:#276d78;--etf:#b65d43;--neg:#b4384b;--mid:#dcece9}
+:root[data-theme="navy"]{color-scheme:dark;--page:#101d30;--card:#192a42;--ink:#f1f6fc;--ink2:#cedbec;--mute:#a7bad1;--line:#405571;--av:#8bbdff;--etf:#f4a477;--neg:#ff939d;--mid:#293e59}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:0.9375rem/1.5 system-ui,sans-serif}
+.app{display:grid;grid-template-columns:clamp(240px,var(--sidebar-width,20rem),50%) 10px minmax(0,1fr);max-width:90rem;margin:auto}
+.sidebar-resizer{cursor:col-resize;touch-action:none;background:var(--line);position:sticky;top:0;height:100vh}.sidebar-resizer:hover,.sidebar-resizer:focus-visible{background:var(--av);outline:none}
+aside{min-width:0;padding:1.25rem 1rem 2.5rem 1.25rem;border-right:0.0625rem solid var(--line);height:100vh;position:sticky;top:0;overflow:auto}
+main{padding:1.5rem 1.75rem 3.75rem;min-width:0}
+h1{font-size:1.25rem;margin:0 0 0.25rem}h2{font-size:1.0625rem;margin:0 0 0.125rem}h3{font-size:0.96875rem;margin:1.375rem 0 0.125rem}h3+p{font-size:0.84375rem;margin:0 0 0.25rem}tr.sum td{font-weight:650;border-top:0.125rem solid var(--mute)}td.sub{color:var(--mute);padding-left:1.375rem}
+.pagehead{background:var(--card);border:0.0625rem solid var(--line);border-radius:0.625rem;padding:1rem 1.25rem;margin:0 0 1.125rem}
+h1.page-title{font:650 1.8125rem/1.2 system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 0.375rem;color:var(--ink);text-align:center}
+.pagehead p{font-size:1rem;margin:0 auto;text-align:center}
+.q{font-size:0.6875rem;line-height:1;width:1.0625rem;height:1.0625rem;padding:0;border-radius:50%;margin-left:0.375rem;color:var(--ink2);vertical-align:0.0625rem;position:relative;flex:none}.q::after{content:'';position:absolute;inset:-0.375rem}.q:hover{color:var(--ink);border-color:var(--ink2)}p{margin:0 0 0.625rem;color:var(--ink2);max-width:75ch}
+details.g{border-top:0.0625rem solid var(--line);padding:0.625rem 0}details.g>summary{font-weight:600;cursor:pointer}
+.f{margin:0.75rem 0}.f .r{display:flex;justify-content:space-between;gap:0.5rem;align-items:center}.f label{font-size:0.84375rem}
+.f input[type=number]{width:5.75rem;text-align:right}.f small{display:block;color:var(--mute);font-size:0.75rem;line-height:1.35;margin-top:0.125rem}
+input[type=range]{width:100%;accent-color:var(--av);margin:0.25rem 0 0}input[type=checkbox]{accent-color:var(--av);width:1.0625rem;height:1.0625rem}
+input[type=number],select,button{font:inherit;font-size:0.84375rem;color:var(--ink);background:var(--card);border:0.0625rem solid var(--line);border-radius:0.375rem;padding:0.25rem 0.4375rem}.r select{min-width:0;flex:0 1 10.3125rem}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+:focus-visible{outline:0.125rem solid var(--av);outline-offset:0.125rem}
+.card{background:var(--card);border:0.0625rem solid var(--line);border-radius:0.625rem;padding:1.125rem 1.25rem;margin:0 0 1.125rem}
+.verdict{font-size:clamp(1.0625rem,2.5vw,1.6875rem);line-height:1.25;font-weight:650;margin:0.125rem 0 0.5rem}
+#sub{max-width:none}#sub ul{max-width:none;padding-left:1.25rem}#sub li{margin:0.3125rem 0}.key-card>summary{cursor:pointer;font-weight:600}.key-card[open]>summary{margin-bottom:0.875rem}.f[hidden]{display:none}.child-fields{margin:0.75rem 0;padding:0.625rem;border:0.0625rem solid var(--line);border-radius:0.375rem}.child-fields legend{font-weight:600;font-size:0.8125rem}footer{border-top:0.0625rem solid var(--line);padding:1.25rem 0;font-size:0.8125rem;color:var(--mute)}footer p{max-width:90ch}footer summary{cursor:pointer;color:var(--ink2);margin:0.75rem 0}footer a{color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.875rem,1fr));gap:1.125rem;margin-top:0;padding:0.875rem 1rem;background:var(--mid);border-radius:0.5rem}
+.step-title{margin:0 0 .5rem}
+.step-title.second-step{margin-top:1.75rem}
+.step-card p{max-width:none}
+.tiles b{display:block;font-size:1.375rem;font-weight:650}.tiles span{font-size:0.8125rem;color:var(--ink2);display:block}
+#d1,#annuity-note{max-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:0.375rem;margin:0.625rem 0}.leg{display:flex;gap:1.125rem;flex-wrap:wrap;font-size:0.84375rem;color:var(--ink2)}
+.leg i{display:inline-block;width:1rem;height:0.1875rem;border-radius:0.125rem;margin-right:0.375rem;vertical-align:middle}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--mute);font-size:0.75rem;font-family:inherit}svg .v{fill:var(--ink)}svg text{paint-order:stroke;stroke:var(--card);stroke-width:0.25rem;stroke-linejoin:round}
+.plot{position:relative}#tip{position:fixed;pointer-events:none;background:var(--card);border:0.0625rem solid var(--line);border-radius:0.5rem;padding:0.5rem 0.6875rem;font-size:0.8125rem;box-shadow:0 0.25rem 1rem #0003;display:none;z-index:9;max-width:min(18.125rem,calc(100vw - 1rem))}
+#tip b{font-weight:650}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(23.75rem,1fr));gap:1.125rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:0.84375rem;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:0.375rem 0.5625rem;border-bottom:0.0625rem solid var(--line)}th{font-weight:600;color:var(--ink2)}th:first-child,td:first-child{text-align:left}
+.heat td{border:0.125rem solid var(--card);text-align:center;min-width:2.5rem;padding:0.375rem 0.25rem}.heat th{border:0;font-weight:400;white-space:nowrap}.heat td.me{outline:0.125rem solid var(--ink);outline-offset:-0.125rem}
+#lang,.sw{display:grid;grid-template-columns:1fr 1fr;gap:0.375rem}#lang button,.sw button{width:100%;white-space:normal;line-height:1.25;padding:0.3125rem 0.4375rem}#lang{margin-bottom:0.75rem}#money{margin-bottom:1rem;font-size:0.84375rem}.sw{margin-top:0.3125rem}.late{transition:opacity .15s}.busy .late{opacity:.35}
+#themes{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin:0 0 0.875rem;font-size:0.84375rem}#theme-select{min-width:0;flex:0 1 10.3125rem}
+#err{color:var(--neg);font-size:0.84375rem}ul{margin:0;padding-left:1.25rem;color:var(--ink2);max-width:80ch}li{margin:0.4375rem 0}li b{color:var(--ink)}.note{font-size:0.8125rem;margin:0.5rem 0 0}
+svg .sq{fill:var(--ink2);cursor:help;font-size:0.75rem}
+#saved{font-size:0.78125rem;margin:0.375rem 0 0.25rem;min-height:1.3em}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.875rem,1fr));gap:0.875rem;margin:0.5rem 0}.ways>div{border-top:0.1875rem solid var(--av);padding-top:0.5rem}.ways>.w2{border-color:var(--etf)}dl{margin:0.375rem 0 0;font-size:0.84375rem}dt{font-weight:600}dd{margin:0 0 0.5rem;color:var(--ink2)}.key p{font-size:0.84375rem;margin:0}
+.gl{border-left:0.125rem solid var(--line)}#tbl th.g{text-align:center;color:var(--ink);border-bottom:0}.heat .xt{text-align:center;font-weight:600;color:var(--ink)}.heat .yt{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:600;color:var(--ink);white-space:nowrap;padding:0.25rem 0.125rem}
+.key p.key-note{max-width:none;border-top:0.0625rem solid var(--line);padding-top:0.75rem;margin-top:0.75rem}
+.key-card h3,.step-card h3{margin-top:0}
+#tbl td{white-space:nowrap}
+tr.sum>* ,tr.summary-row>*{background:var(--mid)}
+#tbl .data-row:nth-child(even)>*{background:color-mix(in oklab,var(--mid) 40%,var(--card))}
+#tbl .data-row .total-cell{background:color-mix(in oklab,var(--mid) 65%,var(--card));font-weight:650;color:var(--ink)}
+#tbl .milestone>*{border-top:0.125rem solid var(--mute);border-bottom:0.125rem solid var(--mute)}
+#tbl .milestone>th{border-left:0.1875rem solid var(--mute);background:var(--mid);color:var(--ink)}
+.age-tag{display:block;font-size:0.71875rem;line-height:1.3;max-width:6.875rem;margin-top:0.1875rem}
+.lead-positive{color:var(--av);font-weight:650}.lead-negative{color:var(--neg);font-weight:650}
+.step-card .tax-summary{margin-top:1.75rem}.tax-summary h3{margin:0 0 0.5rem}.tax-summary .reading-notes{margin-bottom:0}
+.reading-notes{max-width:none;margin:0.625rem 0 0.875rem}.reading-notes li{margin:0.375rem 0}
+.callout{border-left:0.1875rem solid var(--mute);background:var(--mid);padding:0.625rem 0.75rem;margin:0.75rem 0;max-width:none}
+
+@media(max-width:625px){.card{padding:0.875rem 0.75rem}#atret td,#atret th{padding:0.375rem 0.25rem;font-size:0.78125rem}td.sub{padding-left:0.625rem!important}}
+@media(max-width:1125px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.app{display:block}aside{position:static;height:auto;border-right:0;border-bottom:0.0625rem solid var(--line);padding:1rem}.sidebar-resizer{display:none}main{padding:1rem}}
+.unit-tag{margin-left:auto;font-size:.8rem;color:var(--ink2);white-space:nowrap}
+.calculation-status{position:sticky;top:.5rem;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.65rem;padding:.75rem 1rem;margin:0 0 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);box-shadow:0 .15rem .75rem #0002;font-size:.85rem;min-height:3.75rem}
+.status-copy{display:flex;align-items:center;gap:.55rem}
+.calculation-status .status-detail{color:var(--ink2);font-size:.8rem;text-align:right}
+#compute{background:var(--av);color:var(--card);border:2px solid transparent;padding:.3rem .9rem;border-radius:.4rem;font-size:.85rem;font-weight:750;box-shadow:0 .15rem .4rem #0002;min-width:7rem}
+#compute:hover:enabled{filter:brightness(1.1);transform:translateY(-1px)}
+#compute:disabled{opacity:.55;cursor:default;box-shadow:none}
+.calculation-status .status-indicator{width:.9rem;height:.9rem;flex:none;border:.1rem solid var(--line);border-top-color:var(--av);border-radius:50%;animation:calculation-spin .8s linear infinite}
+.calculation-status:is([data-state="ready"],[data-state="dirty"],[data-state="complete"],[data-state="error"],[data-state="invalid"]) .status-indicator{animation:none;border:0;text-align:center;line-height:.9rem}
+.calculation-status[data-state="complete"] .status-indicator::before{content:'✓';color:var(--av)}
+.calculation-status:is([data-state="ready"],[data-state="dirty"]) .status-indicator::before{content:'●';color:var(--av)}
+.calculation-status:is([data-state="error"],[data-state="invalid"]) .status-indicator::before{content:'!';color:var(--neg);font-weight:700}
+.report-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:.75rem 0}.report-actions p{margin:0;font-size:.8125rem}.report-actions button:disabled{opacity:.55;cursor:default}#report-status:empty{display:none}
+@media(max-width:625px){.calculation-status{grid-template-columns:1fr;justify-items:center}.calculation-status .status-detail{text-align:center}#compute{width:min(100%,14rem)}}
+@media(max-width:1125px){.calculation-status{position:fixed;top:auto;bottom:.75rem;left:1rem;right:1rem}.app{padding-bottom:8rem}}
+@media(max-width:625px){.app{padding-bottom:12rem}html{scroll-padding-bottom:12rem}}
+@keyframes calculation-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.calculation-status .status-indicator{animation:none}}
+</style></head><body><div class="app">
+<aside id="sidebar"><div id="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" lang="de">Deutsch</button><button type="button" data-l="en" lang="en">English</button></div>
+<div id="themes"><label for="theme-select" data-t>Color theme</label><select id="theme-select"><option value="system" data-t>System</option><option value="dark" data-t>Dark</option><option value="light" data-t>Light</option><option value="purple" data-t>Deep purple</option><option value="forest" data-t>Forest</option><option value="sage" data-t>Sage</option><option value="rose" data-t>Rose</option><option value="opal" data-t>Opal</option><option value="navy" data-t>Navy</option></select></div>
+<div id="money"><div data-t>Show amounts in</div><div class="sw" role="group"><button type="button" data-m="1"><span data-t>Plain euros (nominal)</span></button><button type="button" data-m="0"><span data-t>Today's purchasing power</span></button></div></div>
+<div id="err" role="alert"></div><div class="sw"><button id="save" type="button" data-t>Save my settings</button><button id="reset" type="button" data-t>Reset to example</button></div><p id="saved" role="status"></p><form id="form"></form></aside>
+<div id="sidebar-resizer" class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" aria-controls="sidebar" tabindex="0"></div>
+<main>
+<header class="pagehead"><h1 class="page-title" data-t>Altersvorsorgedepot (AV-Depot) vs. ETF</h1><p data-t>You pay in the same amount in both cases. What is left for you?</p></header>
+<div id="calculation-status" class="calculation-status" data-state="loading"><div class="status-copy" role="status" aria-live="polite" aria-atomic="true"><span class="status-indicator" aria-hidden="true"></span><strong id="calculation-label">Loading calculator…</strong></div><button id="compute" type="button" aria-describedby="calculation-detail" disabled data-t>Calculate</button><span id="calculation-detail" class="status-detail"></span></div>
+<div class="report-actions"><button id="print-report" type="button" disabled data-t>Create PDF report</button><p data-t>Charts, tables and a summary of your settings. Choose “Save as PDF” in the print dialog.</p></div><p id="report-status" class="note" role="status" aria-live="polite"></p>
+<div id="results" hidden>
+<section class="card"><div class="verdict" id="verdict" data-t>Calculating…</div><div id="sub"></div></section>
+<details class="card key-card"><summary data-t>What is being compared: AV combo and self-managed ETF</summary><div class="key"><div class="ways"><div class="w1"><b data-t>Option 1: AV combo = AV-Depot + refund ETF</b><dl><dt>AV-Depot</dt><dd data-t>The subsidised contract. Your money and the state subsidy go in. Locked until at least 65. Every payout is taxed as income.</dd><dt data-t>Refund ETF</dt><dd data-t>An ordinary ETF depot next to the AV-Depot. It receives only the yearly tax refund that the AV-Depot earns you. You can sell at any time.</dd></dl></div><div class="w2"><b data-t>Option 2: self-managed ETF</b><dl><dt data-t>Self-managed ETF</dt><dd data-t>An ordinary ETF depot. Only your own money goes in, the same amount as into the AV-Depot. You can sell at any time. Only gains are taxed, and 30 % of them are tax-free.</dd></dl></div></div><p class="key-note" data-t>All three portfolios use the same equity fund and, if selected, the same shift into a safer bond fund. If you spend tax refunds, they are excluded from the wealth shown here. You have more money to spend during working life.</p></div></details>
+<section class="card"><h2 id="t1"></h2><ul id="d1" class="reading-notes"></ul><div class="tabs" id="tabs"></div>
+<p id="annuity-note" class="note" hidden data-t><b>Lifelong annuity:</b> The AV capital is converted into lifelong payments. Future annuity payments are not a depot balance.</p>
+<div class="leg"><span><i style="background:var(--av)"></i><span data-t>AV combo</span></span><span><i style="background:var(--etf)"></i><span data-t>Self-managed ETF</span></span><span data-t>Line: median. Shading: 80 % of simulations.</span><span id="chart-units" class="unit-tag"></span></div><div class="plot" id="c1"></div></section>
+<section class="card"><div class="tiles" id="tiles"></div><p class="note" data-t>Leads show the median of differences within each simulation.</p></section>
+<div id="atret"></div>
+<section class="card"><h2 id="lead-title" data-t>Lead of the AV combo by age</h2><ul id="lead-valuation-notes" class="reading-notes"><li data-t><b>Value shown:</b> Difference in cumulative net payouts plus hypothetical liquidation values of the remaining portfolios, <strong>after tax</strong>.</li><li data-t><b>Zero line:</b> Above zero the AV combo is ahead. Below zero the self-managed ETF is ahead.</li><li data-t><b>Assumption:</b> The AV contract permits cash cancellation, including during payout. Whether this is possible depends on the contract.</li></ul><p id="lead-annuity-note" class="note" hidden data-t>Compared are payouts already received, <strong>after tax</strong>. Future annuity payments are not included.</p><div class="tabs" id="tabs2"></div><div class="plot" id="c2"></div></section>
+<section class="card late"><h2 data-t>What moves the result</h2><ul class="reading-notes" id="sd"></ul><div class="plot" id="c3"></div></section>
+<div class="two late"><section class="card"><h2 data-t>Salary and retirement income</h2><p data-t>Each field shows by how many percent the AV combo is ahead (+) or behind (−) after tax. Find your salary at the top and your retirement income on the left. Below a salary of €77,400, statutory health insurance is assumed.</p><div class="scroll" id="h1"></div></section>
+<section class="card"><h2 data-t>Starting age and costs of the AV-Depot</h2><p data-t>Each field shows by how many percent the AV combo is ahead (+) or behind (−) after tax. The self-managed ETF keeps the costs from your settings.</p><div class="scroll" id="h2"></div></section></div>
+<section class="card"><h2 data-t>Figures by age</h2><ul class="reading-notes"><li data-t><b>Figures:</b> Median results, {u}.</li><li data-t><b>Hypothetical liquidation:</b> Remaining value after repayment of support and taxes, assuming the AV contract permits cash cancellation.</li><li id="age-remaining-note" data-t><b>Paid out + remaining value:</b> Cumulative net payouts plus the hypothetical after-tax liquidation value of the remaining portfolios.</li></ul><p class="note callout" id="age-payout-note" hidden></p><div class="scroll" id="tbl"></div></section>
+<section class="card"><h2 data-t>What this model cannot settle</h2><ul>
+<li data-t><b>Future law.</b> Retirement is decades away. Tax on payouts, the 30 % fund exemption and the flat tax can all change. You can shift the first two on the left. The flat tax stays at 25 % plus Soli.</li>
+<li data-t><b>Access to your money.</b> The self-managed ETF can be sold. For the AV contract, cash cancellation depends on the contract terms, including after payouts have begun. The hypothetical liquidation value assumes it is permitted and deducts the applicable subsidy/refund repayments and taxes. It is a model valuation, not a promise that this amount is available for withdrawal.</li>
+<li data-t><b>Breaking the contract after 62.</b> The half-gain rule has a statutory basis (§ 22 Nr. 5 in conjunction with § 20 Abs. 1 Nr. 6 and § 52 Abs. 28 EStG). It requires age 62 and at least twelve contract years. It is off by default as a conservative scenario. A cash cancellation also depends on the contract.</li>
+<li data-t><b>Health insurance.</b> Private and KVdR members pay no contributions on AV payouts or ETF gains. Insurance still matters because premiums lower taxable income. How private premiums develop by retirement is unknown.</li>
+<li data-t><b>Costs.</b> No provider has a track record. Many launch offers are temporary, and the AV-Depot with free fund choice (“freies Depot”) has no legal cost cap.</li>
+<li data-t><b>Your own behaviour.</b> The comparison assumes you never sell in a crash, and that you really invest the tax refund each year. A locked contract protects some people from themselves.</li>
+<li data-t><b>Simplifications.</b> Yearly steps. Average cost instead of first-in-first-out for ETF sales. 2026 tax brackets indexed to inflation. Subsidies and the €1,000 allowance not indexed. Not tax advice.</li></ul></section>
+</div>
+<footer>
+<p><a href="https://github.com/dblnk/av-depot-rechner" target="_blank" rel="noopener noreferrer" data-t>Source code on GitHub</a></p>
+<p data-t>Model calculation based on historical assumptions. Not financial, investment, or tax advice. Simulation frequencies describe this model, not guaranteed probabilities for your future.</p>
+<details><summary data-t>Local settings</summary>
+<p data-t>Saved inputs and preferences stay in this browser until you delete them. Downloaded PDF reports are separate files.</p>
+<button type="button" id="clear-local" data-t>Delete saved settings</button><p id="privacy-status" role="status"></p>
+</details></footer>
+</main></div><div id="tip" role="status"></div>
+<script src="/reports.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+// Translation: English text is the key, de.json holds the German. {x} marks a value filled in at run time.
+let LANG='en',DE={};const MISSING=new Set();
+const t=(k,v={})=>{if(k.includes('{u}')&&!v.u)v={...v,u:t((resultParams?.nominal??P.nominal)?'in plain euros (nominal)':'in today\'s purchasing power')};let x=k;if(LANG=='de'){if(k in DE)x=DE[k];else MISSING.add(k)}return x.replace(/\{(\w+)\}/g,(m,n,offset)=>{if(!(n in v))return m;const value=String(v[n]);return n=='u'&&/(?:^|[.!?]\s*)$/.test(x.slice(0,offset))?value.charAt(0).toUpperCase()+value.slice(1):value})};
+let INFO={};const q=k=>INFO[k]?`<button type="button" class="q" data-q="${k.replace(/"/g,'&quot;')}" aria-label="${t('Explain')}: ${t(k).replace(/<[^>]+>|"/g,'')}">?</button>`:'';
+const num=(x,d=0)=>x.toLocaleString(LANG=='de'?'de-DE':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),cur=(x,suf='')=>LANG=='de'?num(x)+(suf?'\u00a0Tsd.':'')+'\u00a0€':'€'+num(x)+suf;
+const eur=x=>(x<0?'−':'')+cur(Math.abs(Math.round(x))),sgn=x=>(x>=0?'+':'')+eur(x),pc=(x,d=0)=>(x<0?'−':'')+num(Math.abs(x*100),d)+' %',spc=x=>Math.abs(x)<.0005?pc(0,1):(x>0?'+':'')+pc(x,1);
+// key,label,type,min,max,step,scale(UI = value*scale),hint
+const G=[['Salary and income',1,[
+['age','Age at start','r',25,63,1],
+['start_year','First contribution year','n',2027,2100,1],
+['retire_age','Payout starts at','r',65,70,1],
+['gross','Gross salary per year (€)','n',6000,500000,100,1,'Include annual bonuses. Default: €54,000, rounded from the 2025 German full-time median of €54,066 (Destatis).'],
+['salary_mode','Salary development','s',[['step','one salary step'],['recurring','recurring nominal raises']]],
+['raise_percent','Nominal salary raise (%)','r',0,30,.5,100,'Includes all pay rises. 10 % every five years roughly keeps pace with 2 % annual inflation. Career progression would require a higher total raise. This is an example, not a forecast.'],
+['raise_every','Raise every … years','r',1,20,1],
+['gross_later','Salary after the next step (€/year)','n',6000,500000,100],
+['step_after','Years until that step','r',0,45,1],
+['other_income','Other taxable income now, per year (€)','n',0,500000,100],
+['church','Church tax','s',[[0,'none'],[.08,'8 %'],[.09,'9 %']]]]],
+['Health insurance',0,[
+['health','Health insurance','s',[['pkv','private (PKV)'],['kvdr','statutory (KVdR)'],['voluntary','voluntary statutory']]],
+['pkv_now','Private premium now, total (€/month)','n',0,2000,10,1,'Only if private. Everything incl. care, sick pay and old-age relief, before the employer’s share.'],
+['pkv_ret','Private premium in retirement, total (€/month)','n',0,3000,10,1,'Only if private. What the insurer still charges once sick pay ends and the relief tariff starts. In today’s euros.'],
+['pkv_basic','Deductible basic cover (% of premium)','r',0,100,5,100,'PKV only. 80 % is an example, not a fixed rule. Use your insurer’s certified basic health and compulsory care cover as a share of the total premium, before subsidies. The same share is used now and in retirement.']]],
+['Children',0,[
+['has_children','I have children','c',0,0,0,1,'Includes adult children. Eligibility dates control the subsidy and child tax allowances. Parent status also affects statutory care insurance.'],
+['child_count','Number of children','n',1,10,1]]],
+['Monthly income in retirement',1,[
+['stat_pension','Statutory pension (€)','n',0,6000,50],
+['company_pension','Company pension (€)','n',0,20000,50],
+['company_taxable','Taxable share of company pension (%)','r',0,100,5,100],
+['rent','Rental profit (€)','n',0,50000,50],
+['gig','Side jobs (€)','n',0,50000,50],
+['gig_type','Side job is','s',[['self','self-employed'],['employee','regular employment']],0,0,1,'Aktivrente: from 67, regular employees earn up to €2,000 a month tax-free. Self-employed people and mini-jobs do not qualify.'],
+['gig_until','Side jobs until age','r',65,100,1]]],
+['Contributions and costs',1,[
+['own','Own contribution per year (€)','r',120,1800,60],
+['invest_refund','Invest the yearly tax refund','c'],
+['refund_target','Invest the refund in','s',[['av','the AV-Depot, rest in the refund ETF'], ['side','the refund ETF']],0,0,1,'AV-Depot: the refund tops up next year’s contribution to €1,800 and earns subsidy itself. Only matters below €1,800.'],
+['cost_av','AV-Depot, all costs per year (%)','r',0,2,.01,100,'Same fund, same cost as the ETF. Add any fee the AV provider charges on top. Standarddepot is capped at 1.0 %.'],
+['cost_etf','Self-managed ETF and refund ETF, all costs per year (%)','r',0,1,.01,100],
+['glide','All portfolios shift into safer funds before payout','c',0,0,0,1,'Same allocation in the AV-Depot, self-managed ETF and refund ETF: 50 % equities five years before payout, 30 % from two years before. Rebalancing in taxable portfolios can trigger tax.']]],
+['Payout',0,[
+['mode','Payout of the AV-Depot','s',[['plan','payout plan'],['break','hypothetical cash cancellation'],['annuity','lifelong annuity']]],
+['plan_end','Payout plan ends at age','r',85,100,1],
+['lump','Lump sum at start (%)','r',0,30,5,100],
+['draw','Payout speed (%)','r',80,100,5,100,'Share of remaining capital ÷ remaining term. Legal minimum 80 %.'],
+['half_rule','Half-taxation if cancelled after 62','c',0,0,0,1,'Off by default: conservative scenario. On: apply the half-gain rule from age 62 after at least 12 years (§ 22 Nr. 5, § 20 Abs. 1 Nr. 6, § 52 Abs. 28 EStG).'],
+['etf_rule','Self-managed ETF pays out','s',[['same_rule','by the same rule'],['same_net','the same net income']]],
+['annuity_per_10k','Annuity per €10,000 (€/month)','r',15,60,1,1,'Only used for the annuity. Assumption, not an offer.']]],
+['Taxes',0,[
+['allowance','Allowance left for this depot (€)','r',0,1000,50,1,'Part of the €1,000 not used by your other depots'],
+['harvest','Use leftover allowance by selling and rebuying','c'],
+['teilfreistellung','Tax-free share of fund gains (%)','r',0,30,5,100],
+['tax_shift','Extra tax on AV payouts (points)','r',-10,20,1,100,'Stress test for future law']]],
+['Markets and return uncertainty',0,[
+['ret','Equity return per year, median (%)','r',0,12,.1,100,'Nominal, before costs'],
+['mu_sd','Uncertainty about the long-run equity return (± points)','r',0,4,.25,100,'Refers to “Equity return per year, median (%)” above. A different long-run return is drawn for each simulation. Annual volatility is separate.'],
+['vol','Yearly volatility (%)','r',0,40,1,100],
+['inflation','Inflation (%)','r',0,8,.25,100],
+['basiszins_mean','Long-run Basiszins (%)','r',-1,8,.25,100,'Starts at 3.20 % (2026)']]],
+['Life expectancy',0,[
+['modal_death','Most likely age at death','r',70,100,1]]]];
+let P={},DEF={},S=null,E=null,view='pot',unit2='eur',seq=0,calculationController=null,calculationState='loading',lastCompletedAt=null,resultParams=null,inputsReady=false,calculatorVersion=null,resultVersion=null;
+function build(){const F=$('form'),was=[...F.children].map(d=>d.open);F.innerHTML='';G.forEach(([title,open,fs],gi)=>{const d=document.createElement('details');d.className='g';d.open=was[gi]??!!open;d.innerHTML=`<summary>${t(title)}</summary>`;
+ for(const[k,lab,ty,a,b,st,sc=1,h]of fs){const displayLab=P.mode=='annuity'?({plan_end:'ETF payout plan ends at age',draw:'ETF payout speed (%)'}[k]||lab):lab;const l=t(displayLab),w=document.createElement('div');w.className='f';const val=ty=='s'||ty=='c'?P[k]:+(P[k]*sc).toFixed(4);const hintText=P.mode=='annuity'&&k=='draw'?'Only controls ETF withdrawals, not the lifelong annuity.':h;const hint=hintText?`<small>${t(hintText)}</small>`:'';
+  if(ty=='c')w.innerHTML=`<div class="r"><span><label for="${k}">${l}</label>${q(displayLab)}</span><input type="checkbox" id="${k}" ${P[k]?'checked':''}></div>${hint}`;
+  else if(ty=='s')w.innerHTML=`<div class="r"><span><label for="${k}">${l}</label>${q(displayLab)}</span><select id="${k}">${a.map(([v,n])=>`<option value="${v}" ${v==P[k]?'selected':''}>${t(n)}</option>`).join('')}</select></div>${hint}`;
+  else w.innerHTML=`<div class="r"><span><label for="${k}">${l}</label>${q(displayLab)}</span><input type="number" id="${k}" min="${a}" max="${b}" step="${k=='child_count'||k=='start_year'?1:ty=='n'?'any':st}" value="${val}"></div>${ty=='r'?`<input type="range" aria-label="${l}" min="${a}" max="${b}" step="${st}" value="${val}">`:''}${hint}`;
+  d.append(w);const m=w.querySelector('#'+k),rg=w.querySelector('[type=range]');
+  const set=v=>{P[k]=ty=='s'?(k=='church'?+v:v):ty=='c'?v:+v/sc;if(k=='invest_refund')updateFields();if(k=='child_count'){P.children=Array.from({length:P.child_count},(_,i)=>P.children[i]||{age:6,eligible_until:18,subsidy_to_you:true,tax_share:.5});build()}else if(k=='mode'){build()}else updateFields();go()};
+  m.oninput=()=>{if(ty=='c')return set(m.checked);if(ty!='s'){if(m.value===''||!m.checkValidity()){$('err').textContent=t('{l}: enter a value from {a} to {b}.',{l,a:num(a),b:num(b)});go();return}if(rg)rg.value=m.value}set(m.value)};
+  if(rg)rg.oninput=()=>{m.value=rg.value;set(rg.value)}}
+ if(title=='Children')buildChildren(d);F.append(d)});updateFields()}
+function updateFields(){
+ for(const k of['gig_type','gig_until'])$(k).closest('.f').hidden=!(P.gig>0);
+ for(const k of['pkv_now','pkv_ret','pkv_basic'])$(k).closest('.f').hidden=P.health!='pkv';
+ for(const k of['gross_later','step_after'])$(k).closest('.f').hidden=P.salary_mode!='step';
+ for(const k of['raise_percent','raise_every'])$(k).closest('.f').hidden=P.salary_mode!='recurring';
+ for(const k of['plan_end','draw','lump','etf_rule'])$(k).closest('.f').hidden=P.mode=='break';
+ $('annuity_per_10k').closest('.f').hidden=P.mode!='annuity';
+ $('child_count').closest('.f').hidden=!P.has_children;
+ $('refund_target').closest('.f').hidden=!P.invest_refund;
+ document.querySelectorAll('.child-fields').forEach(e=>e.hidden=!P.has_children);
+}
+function buildChildren(group){
+ P.children.forEach((child,i)=>{const fieldset=document.createElement('fieldset');fieldset.className='child-fields';fieldset.innerHTML=`<legend>${t('Child {n}',{n:i+1})}</legend>`;
+ const fields=[['age','Age at start',0,100],['eligible_until','Kindergeld expected until age',18,25],['subsidy_to_you','AV child subsidy goes to me'],['tax_share','My share of child tax allowances',[[0,'none'],[.5,'half (usual)'],[1,'full']]]];
+ for(const[k,label,a,b]of fields){const id=`child-${i}-${k}`,box=document.createElement('div');box.className='f';const options=Array.isArray(a);box.innerHTML=`<div class="r"><label for="${id}">${t(label)}</label>${k=='subsidy_to_you'?`<input id="${id}" type="checkbox" ${child[k]?'checked':''}>`:options?`<select id="${id}">${a.map(([v,l])=>`<option value="${v}" ${v==child[k]?'selected':''}>${t(l)}</option>`).join('')}</select>`:`<input id="${id}" type="number" min="${a}" max="${b}" step="1" value="${child[k]}">`}</div>`;
+ const input=box.querySelector('input,select');input.onchange=()=>{if(!input.checkValidity()||input.value===''){input.reportValidity();go();return}child[k]=k=='subsidy_to_you'?input.checked:+input.value;go()};fieldset.append(box)}
+ const note=document.createElement('small');note.textContent=t('18 is the usual end. Up to 25 may apply during education. Whole-year approximation. Child benefit itself is not invested. Income tax is assessed individually. Spouses and single-parent relief are not modelled.');fieldset.append(note);group.append(fieldset)})
+}
+$('form').onsubmit=e=>{e.preventDefault();if(!$('compute').disabled)run()};$('compute').onclick=()=>run();$('save').onclick=()=>{let ok=true;try{const{nominal,...x}=P;localStorage.setItem('mine',JSON.stringify(x))}catch{ok=false}$('saved').textContent=t(ok?'Saved. This page now opens with your settings in this browser.':'Your browser does not allow saving.')};
+const mine=()=>{try{const x=JSON.parse(localStorage.getItem('mine'))||{};return Object.fromEntries(Object.entries(x).filter(([k,v])=>k in DEF&&typeof v==typeof DEF[k]))}catch{return{}}};
+$('clear-local').onclick=()=>{try{for(const k of['mine','lang','theme','amounts'])localStorage.removeItem(k);$('privacy-status').textContent=t('Saved inputs and preferences deleted from this browser. Current inputs remain until you reload.')}catch{$('privacy-status').textContent=t('Your browser does not allow saving.')}};
+$('reset').onclick=()=>{P={...structuredClone(DEF),nominal:P.nominal};build();go()};
+function renderCalculationStatus(){
+ const labels={
+  loading:[t('Loading calculator…'),t('Preparing inputs and defaults.')],
+  ready:[t('Ready to calculate'),t('Set your inputs, then select Calculate.')],
+  dirty:[t('Inputs changed'),t('Results still show your previous settings. Select Calculate to update them.')],
+  simulation:[t('Calculating…'),t('Step 1 of 2: simulating market paths')],
+  comparison:[t('Calculating…'),t('Step 2 of 2: comparing scenarios and costs')],
+  complete:[t('All results are up to date'),lastCompletedAt?t('Updated at {time}',{time:lastCompletedAt.toLocaleTimeString(LANG=='de'?'de-DE':'en-GB')}):''],
+  error:[t('Calculation failed'),t('Check the inputs or try again.')],
+  invalid:[t('Check your inputs'),t('Enter valid values before recalculating.')]
+ };
+ const [label,detail]=labels[calculationState];
+ $('calculation-status').dataset.state=calculationState;
+ $('calculation-label').textContent=label;$('calculation-detail').textContent=detail;
+ $('compute').disabled=!inputsReady||['loading','simulation','comparison','invalid','complete'].includes(calculationState);
+ $('print-report').disabled=!S||!E||!lastCompletedAt;
+}
+function setCalculationState(state){calculationState=state;renderCalculationStatus()}
+function invalidVisibleInputs(){return [...$('form').querySelectorAll('input,select')].some(input=>!input.closest('[hidden]')&&((input.type=='number'&&input.value==='')||!input.checkValidity()))}
+function go(){$('saved').textContent='';++seq;calculationController?.abort();calculationController=null;busy(false);if(invalidVisibleInputs()){setCalculationState('invalid');return}$('err').textContent='';setCalculationState(resultParams&&JSON.stringify(P)==JSON.stringify(resultParams)?'complete':S?'dirty':'ready')}
+async function post(u,params,signal){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params),signal});if(!r.ok)throw Error(t('The calculation failed. Check the inputs.'));return r.json()}
+const busy=b=>document.body.classList.toggle('busy',b);
+async function run(){
+ if(!inputsReady||['simulation','comparison','complete'].includes(calculationState))return;
+ if(invalidVisibleInputs()){busy(false);setCalculationState('invalid');return}
+ calculationController?.abort();const n=++seq;
+ const controller=new AbortController(),params=structuredClone(P);calculationController=controller;
+ $('err').textContent='';busy(true);setCalculationState('simulation');
+ try{
+  const s=await post('/api/simulate',params,controller.signal);if(n!=seq)return;
+  setCalculationState('comparison');
+  const e=await post('/api/explore',params,controller.signal);if(n!=seq)return;
+  if(params.mode!=resultParams?.mode)view=params.mode=='annuity'?'inc':'pot';
+  resultParams=params;S=s;E=e;lastCompletedAt=new Date();resultVersion=calculatorVersion;$('report-status').textContent='';
+  $('results').hidden=false;
+  draw();drawE();busy(false);setCalculationState('complete');
+ }catch(x){if(n==seq&&x.name!='AbortError'){$('err').textContent=x.message;busy(false);setCalculationState('error')}}
+ finally{if(calculationController===controller)calculationController=null}
+}
+function reportSection(element,prefix=''){
+ const copy=element.cloneNode(true);
+ copy.querySelectorAll('[hidden],.tabs,[data-q],button,input,select,svg .x,svg rect[fill="transparent"]').forEach(e=>e.remove());
+ copy.querySelectorAll('.plot').forEach(e=>e.style.removeProperty('width'));
+ copy.querySelectorAll('svg text').forEach(e=>{e.textContent=e.textContent.replace(t('same shift in all portfolios'),t('same risk reduction'))});
+ copy.querySelectorAll('details').forEach(e=>e.open=true);if(copy.tagName=='DETAILS')copy.open=true;
+ // Chart views share source IDs. Each exported section gets its own IDs.
+ if(prefix)copy.querySelectorAll('[id]').forEach(e=>e.id=prefix+'-'+e.id);
+ return copy.outerHTML;
+}
+function reportContent(){
+ const originalView=view,plots=['c1','c2','c3'].map($),widths=plots.map(e=>e.style.width);
+ try{
+  plots.forEach(e=>e.style.width='960px');
+  const charts=[];
+  for(const key of resultParams.mode=='annuity'?['pot','cash','inc']:['pot','exit','cash','inc','total']){
+   view=key;draw();charts.push(reportSection($('c1').closest('section'),'report-'+key));
+  }
+  drawE();
+  const children=$('results').children;
+  return [reportSection(children[0]),reportSection($('tiles').closest('section')),reportSection($('atret')), ...charts,
+   reportSection($('c2').closest('section')),reportSection($('c3').closest('section')),
+   reportSection($('h1').closest('section')),reportSection($('h2').closest('section')),
+   reportSection($('tbl').closest('section')),reportSection(children[children.length-1])].join('\n');
+ }finally{view=originalView;plots.forEach((e,i)=>e.style.width=widths[i]);draw();drawE()}
+}
+function openReport(){
+ if($('print-report').disabled)return;
+ const popup=window.open('','_blank');
+ if(!popup){$('report-status').textContent=t('Allow pop-ups for this site to open the PDF report.');return}
+ try{
+  const html=ReportDocument.create({language:LANG,translate:t,formatNumber:num,params:resultParams,groups:G,
+   calculatedAt:lastCompletedAt,version:resultVersion,content:reportContent(),styles:document.querySelector('style').textContent});
+  popup.opener=null;popup.document.open();popup.document.write(html);popup.document.close();
+  $('report-status').textContent='';
+ }catch{popup.close();$('report-status').textContent=t('The report could not be created. Please try again.')}
+}
+$('print-report').onclick=openReport;
+const leadTone=(value,threshold=.5)=>Math.abs(value)<threshold?'':value>0?'lead-positive':'lead-negative';
+const percentLead=value=>value==null?'–':`<span class="${leadTone(value,.05)}">${Math.abs(value)<.05?pc(0,1):(value>0?'+':'')+pc(value/100,1)}</span>`;
+const comparisonAt=(name,index,divisor=1)=>{const c=S.comparisons[name];return{diff:c.diff[1][index]/divisor,rel:c.rel?c.rel[1][index]:null}};
+const avName=()=>'AV combo',hundred=x=>eur(Math.round(x/100)*100);
+function head(){const P=resultParams,big=x=>x>.995?t('over 99 %'):pc(x),h=S.head,i=S.info,d=h.diff,r=h.rel,v={x:hundred(Math.abs(d)),a:P.retire_age,b:S.horizon,p:pc(Math.abs(r),1)};
+ $('verdict').textContent=P.mode=='annuity'?t(d>=0?'By age {b}: about {x} more paid out by the AV combo':'By age {b}: about {x} more paid out by the self-managed ETF',v):Math.abs(r)<.02?t('Practically a tie'):t(d>0?'The AV combo leaves you with about {x} more':'The self-managed ETF leaves you with about {x} more',v);
+ const emphasis=x=>`<strong>${x}</strong>`,hv=Object.fromEntries(Object.entries(v).map(([k,x])=>[k,emphasis(x)]));
+ $('sub').innerHTML='<ul>'+[P.mode=='annuity'?t('Net payouts received from {a} to {b}, {u}. The lifelong annuity continues beyond this comparison age.',hv):P.mode=='break'?t('Hypothetical cash cancellation at {a}, after repayment of support and taxes, {u}. Assumes the AV contract permits it.',hv):t('Comparison through age {b}: payouts received since {a}, plus the hypothetical after-tax liquidation value of any remaining portfolios, {u}.',hv),t(d>0?'With the AV combo (AV-Depot plus refund ETF) that is {p} more than with the self-managed ETF.':'With the AV combo (AV-Depot plus refund ETF) that is {p} less than with the self-managed ETF.',hv),t('In the middle 80 % of the {n} simulations, the difference is between {lo} and {hi}. Positive values mean the AV combo is ahead.',{n:emphasis(num(S.paths)),lo:emphasis(sgn(h.lo)),hi:emphasis(sgn(h.hi))}),h.shortfall!=null?t('The self-managed ETF runs dry before matching the income of the AV combo in {p} of simulations.',{p:emphasis(pc(h.shortfall))}):''].filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ul>';
+ const be=E?(E.breakeven==null?(E.base>0?t('above 4 %'):t('none')):pc(E.breakeven,2)):'…';
+ $('tiles').innerHTML=[[big(h.p),'of simulations: AV combo ahead'],[be,'AV-Depot costs per year at which both options are level'],[`${pc(i.marginal_work)} → ${pc(i.marginal_ret)}`,'top tax rate on your income: now → in retirement',{},i.marginal_work_soli>.005?t('Now: {e} income tax + {s} Soli',{e:pc(i.marginal_work-i.marginal_work_soli),s:pc(i.marginal_work_soli)}):''],[t('{x} / year',{x:eur(i.refund)}),'tax refund on top of the {x} subsidy',{x:eur(i.zulage)}],[sgn(comparisonAt('liquidation',P.retire_age-P.age).diff),'hypothetical lead on cancellation when payout starts']].map(([a,b,w,x])=>`<div><b>${a}</b><span>${t(b,w)}${q(b)}</span>${x?`<span>${x}</span>`:''}</div>`).join('')}
+function atRet(){const P=resultParams,i=P.retire_age-P.age,s=S.series,n=S.info,L=n.price_level_ret,e=S.horizon,k=e-P.age,mo=(e-P.retire_age)*12,v={a:P.retire_age,b:e,y:n.ret_year,n:i,own:eur(P.own),sum:eur(n.sum_own),inf:pc(P.inflation,1)},
+ F=P.nominal?1/L:L,two=P.invest_refund,av=s.av_pot[1][i],combo=s.pkg_pot[1][i],re=two?s.side_pot[1][i]:0,et=s.etf_pot[1][i],ref=two?n.shown_refund:0,refAv=two?(n.shown_refund_av||0):0,refSide=ref-refAv,rg=x=>hundred(x[0][i])+' – '+hundred(x[2][i]);
+ const prose=Object.fromEntries(Object.entries(v).map(([key,value])=>[key,`<strong>${value}</strong>`]));
+ // step 1: AV-Depot | refund ETF | both | self-managed ETF
+ const balanceLead=comparisonAt('balance',i),growthLead=S.comparisons.growth,r1=(l,a,b,c,d,cl='',x='')=>`<tr class="${cl}"><td>${t(l,v)}${q(l)}</td><td>${a}</td>${two?`<td>${b}</td><td class="gl"><b>${c}</b></td>`:''}<td class="gl"><b>${d}</b></td><td class="gl"><b>${x}</b></td></tr>`,E1=eur,own=n.shown_own,zu=n.shown_zulage;
+ // step 2: AV | self-managed | difference
+ const r2=(l,a,b,c)=>`<tr class="${['Paid out in total','Average per month'].includes(l)?'summary-row':''}"><td>${t(l,v)}${q(l)}</td><td><b>${eur(a)}</b></td><td class="gl"><b>${eur(b)}</b></td><td class="gl ${leadTone(c.diff)}">${sgn(c.diff)}</td><td><b>${percentLead(c.rel)}</b></td></tr>`;
+ const step1=`<section class="card step-card"><h3 class="step-title">${t('Step 1: What has built up when you turn {a} (year {y})',v)}</h3><p>${t(P.nominal||!P.inflation?'You pay in {own} a year for {n} years. Amounts here are {u}, as on a depot statement.':'You pay in {own} a year for {n} years, so {sum} in total. Because prices rise by {inf} a year, later payments are worth less. Amounts here are {u}.',prose)}</p><div class="scroll"><table><tr><th></th><th>AV-Depot</th>${two?`<th>${t('+ Refund ETF')}</th><th class="gl">${t('= AV combo')}</th>`:''}<th class="gl">${t('Self-managed ETF')}</th><th class="gl">${t('AV combo ahead by')}${q('AV combo ahead by')}</th></tr>`
+ + r1('You paid in',E1(own),'–',E1(own),E1(own),'',percentLead(0))+r1('State subsidy',E1(zu),'–',E1(zu),'–')+(two?r1('Tax refunds you invested',refAv?E1(refAv):'–',E1(refSide),E1(ref),'–'):'')+r1('Growth',E1(av-own-zu-refAv),E1(re-refSide),E1(combo-own-zu-ref),E1(et-own),'',percentLead(growthLead.rel?.[1]))+
+ r1('Depot value, before tax',E1(av),E1(re),E1(combo),E1(et),'sum',percentLead(balanceLead.rel))+(P.inflation?r1(P.nominal?'What that buys at today\'s prices':'On your statement in {y} it will say',E1(av*F),E1(re*F),E1((combo)*F),E1(et*F),'',percentLead(balanceLead.rel)):'')+r1('Likely range',rg(s.av_pot),rg(s.side_pot),rg(s.pkg_pot),rg(s.etf_pot))+`</table></div>`;
+ const step2=`<h3 class="step-title second-step">${P.mode=='break'?t('Step 2: Hypothetical proceeds after tax'):t('Step 2: What you get from {a} to {b}, after tax',v)}${q('Step 2')}</h3><div class="scroll"><table><tr><th></th><th>${t(avName())}</th><th class="gl">${t('Self-managed ETF')}</th><th class="gl" colspan="2">${t('AV combo ahead by')}${q('AV combo ahead by')}</th></tr>`
+ + (P.mode=='break'?r2('Hypothetical payout at age {a}',s.pkg_exit[1][i],s.etf_exit[1][i],comparisonAt('liquidation',i)):r2('Paid out in total',s.av_cash[1][k],s.etf_cash[1][k],comparisonAt('cash',k))+r2('Average per month',s.av_cash[1][k]/mo,s.etf_cash[1][k]/mo,comparisonAt('cash',k,mo))+((Math.abs(s.pkg_exit[1][k])+s.etf_exit[1][k])>1?r2('Hypothetical remaining value, after tax',s.pkg_exit[1][k],s.etf_exit[1][k],comparisonAt('liquidation',k)):''))+`</table></div>${P.mode!='plan'?'':`<div class="callout tax-summary"><h3>${t('Tax comparison: Step 1 and Step 2')}</h3><ul class="reading-notes"><li>${t('<b>Before tax (Step 1):</b> The AV combo is at {p1} compared with the self-managed ETF.',{p1:`<strong>${percentLead(balanceLead.rel)}</strong>`})}</li><li>${t('<b>After tax (Step 2):</b> The median lead across simulations is {p2}.',{p2:`<strong>${percentLead(comparisonAt('total',k).rel)}</strong>`})}</li><li>${t('<b>Tax treatment:</b> AV-Depot payouts are taxed in full as income. In the ETF portfolios, only gains are taxed. Their selected tax-free share is {exemption}.',{exemption:`<strong>${pc(P.teilfreistellung)}</strong>`})}</li></ul></div>`}</section>`;
+ $('atret').innerHTML=step1+step2;}
+const V={pot:['Depot balance',['Remaining invested capital <strong>before tax</strong>, excluding payouts already received.','Under a payout plan, the AV-Depot and refund ETF are fully paid out by the selected end age. With the same withdrawal rule, this also applies to the self-managed ETF.'],'pkg_pot','etf_pot','Balance'],
+total:['Payouts received + hypothetical remaining value, by age',['<b>Before payout starts:</b> Hypothetical liquidation value <strong>after tax</strong>.','<b>Afterwards:</b> Net payouts received plus the hypothetical liquidation value of the remaining portfolios.','<b>Condition:</b> The AV contract permits cash cancellation under its terms.'],'av_total','etf_total','Paid out + remaining value'],
+exit:['Hypothetical liquidation value',['Hypothetical payout of the remaining portfolios at each age, <strong>after tax</strong> and repayment of subsidies and tax refunds.','Cash cancellation of the AV contract must be permitted by its terms, including during payout.'],'pkg_exit','etf_exit','Hypothetical liquidation value'],
+inc:['Payouts per month',['Monthly payout <strong>after tax</strong>, recalculated annually from the remaining capital.'],'av_income','etf_income','Net income'],
+cash:['Payouts received so far',['Sum of payouts already received <strong>after tax</strong>.'],'av_cash','etf_cash','Cash received']};
+const nice=(a,b)=>{const r=(b-a)||1,p=10**Math.floor(Math.log10(r/5)),s=[1,2,5,10].map(m=>m*p).find(s=>r/s<=6);const t=[];for(let v=Math.floor(a/s)*s;v<=b+s*.999;v+=s)t.push(Math.round(v*1e6)/1e6);return t};
+const ax=(v,m)=>m>=1e4?(v<0?'−':'')+cur(Math.abs(v/1000),'K'):eur(v);
+function tip(e,h){const b=$('tip');b.innerHTML=h;b.style.display='block';const r=b.getBoundingClientRect();b.style.left=Math.max(6,Math.min(e.clientX+14,innerWidth-r.width-8))+'px';b.style.top=Math.max(6,e.clientY-r.height-10)+'px'}const hide=()=>$('tip').style.display='none';
+// explanations: hover, keyboard focus or tap on any element with data-q
+const explain=e=>{const b=e.target.closest?.('[data-q]');if(!b)return;const r=b.getBoundingClientRect();tip({clientX:r.right-6,clientY:r.top},t(INFO[b.dataset.q]));if(r.top<$('tip').offsetHeight+16)$('tip').style.top=r.bottom+10+'px'};
+for(const n of['pointerover','focusin','click'])document.addEventListener(n,explain);
+for(const n of['pointerout','focusout'])document.addEventListener(n,e=>{if(e.target.closest?.('[data-q]')&&!(e.pointerType=='touch'))hide()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')hide()});document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('[data-q]'))hide()});addEventListener('scroll',()=>{const a=document.activeElement;a?.matches?.('[data-q]')&&$('tip').style.display=='block'?explain({target:a}):hide()},true);
+const uiScale=()=>parseFloat(getComputedStyle(document.documentElement).fontSize)/16;
+function lines(el,ser,opt){const P=resultParams,u=uiScale(),W=el.clientWidth||700*u,H=(opt.h||330)*u,L=(LANG=='de'?74:56)*u,R=16*u,T=22*u,B=34*u,A=S.ages,from=opt.from||0,ix=A.map((_,i)=>i).filter(i=>i>=from&&A[i]<=opt.to);
+ let lo=0,hi=1;ser.forEach(s=>s.d.forEach(b=>ix.forEach(i=>{lo=Math.min(lo,b[i]);hi=Math.max(hi,b[i])})));const tk=nice(lo,hi);lo=tk[0];hi=tk.at(-1);
+ const a0=A[ix[0]],a1=A[ix.at(-1)],x=a=>L+(a-a0)/(a1-a0)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);let o='';
+ tk.forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v==0?'mute':'line'})"/><text x="${L-8*u}" y="${y(v)+4*u}" text-anchor="end">${opt.fmt?opt.fmt(v):ax(v,Math.max(hi,-lo))}</text>`);
+ const st=W<500*u&&a1-a0>30?10:5;for(let a=Math.ceil(a0/st)*st;a<=a1;a+=st)o+=`<text x="${x(a)}" y="${H-12*u}" text-anchor="middle">${a}</text>`;
+ for(const[a,n]of[[P.retire_age,'payout starts'],...(P.mode=='plan'?[[P.plan_end,'plan ends']]:P.mode=='annuity'?[[P.plan_end,'ETF plan ends']]:[])])if(a>a0&&a<a1)o+=`<line x1="${x(a)}" x2="${x(a)}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text x="${x(a)}" y="${T-8*u}" text-anchor="${W<500*u&&n=='payout starts'?'end':W<500*u?'start':'middle'}">${t(n)}</text>`;
+ const pa=b=>ix.map((i,j)=>(j?'L':'M')+x(A[i]).toFixed(1)+' '+y(b[i]).toFixed(1)).join('');
+ ser.forEach(s=>o+=`<path d="${pa(s.d[2])}${[...ix].reverse().map(i=>'L'+x(A[i]).toFixed(1)+' '+y(s.d[0][i]).toFixed(1)).join('')}Z" fill="${s.c}" opacity=".11"/>`);
+ ser.forEach(s=>o+=`<path d="${pa(s.d[1])}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`);
+ o+=`<g class="x"></g><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.aria}">${o}</svg>`;
+ const r=el.querySelector('rect'),g=el.querySelector('.x');r.onpointermove=e=>{const q=el.getBoundingClientRect(),a=Math.max(a0,Math.min(a1,Math.round(a0+(e.clientX-q.left-L)/(W-L-R)*(a1-a0)))),i=a-A[0];g.innerHTML=`<line x1="${x(a)}" x2="${x(a)}" y1="${T}" y2="${H-B}" stroke="var(--mute)"/>`+ser.map(s=>`<circle cx="${x(a)}" cy="${y(s.d[1][i])}" r="4.5" fill="${s.c}" stroke="var(--card)" stroke-width="2"/>`).join('');tip(e,`<b>${t('Age {a}',{a})}</b><br>`+opt.tip(i))};r.onpointerleave=()=>{g.innerHTML='';hide()}}
+function draw(){if(!S||!resultParams)return;const P=resultParams;if(P.mode=='annuity'&&!['inc','cash','pot'].includes(view))view='inc';atRet();head();const vw=V[view],k=view=='inc'?1/12:1,sc=b=>b.map(r=>r.map(v=>v*k)),s=S.series,taxLabel=t(view=='pot'?'before tax':'after tax');
+ $('t1').innerHTML=t(vw[0])+', '+taxLabel+q(vw[0]);
+ const description=view=='pot'&&P.mode!='plan'?['Remaining invested capital <strong>before tax</strong>, excluding payouts already received.']:view=='inc'&&P.mode=='annuity'?['<b>Monthly average:</b> Payments in each year <strong>after tax</strong>, divided by twelve.','The AV annuity pays for life. ETF withdrawals follow the selected payout rule.']:view=='inc'&&P.mode=='break'?['One-off payout <strong>after tax</strong>, divided by twelve for this display.']:vw[1];
+ $('d1').innerHTML=description.map(text=>`<li>${t(text)}</li>`).join('');$('annuity-note').hidden=P.mode!='annuity';$('chart-units').innerHTML=t(P.nominal?'Plain euros (nominal)':"Today's purchasing power")+q('Show amounts in');
+ $('tabs').innerHTML=['pot','exit','cash','inc','total'].filter(i=>P.mode!='annuity'||['pot','cash','inc'].includes(i)).map(i=>[i,V[i]]).map(([i,v])=>`<button type="button" aria-pressed="${i==view}" data-v="${i}">${t(v[4])}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+ const a=sc(s[vw[2]]),e=sc(s[vw[3]]),startAge=view=='cash'?55:view=='inc'?P.retire_age-5:P.age;const end=view=='inc'?(P.mode=='annuity'?100:P.mode=='break'?P.retire_age+5:P.plan_end-1):100;
+ lines($('c1'),[{d:e,c:'var(--etf)'},{d:a,c:'var(--av)'}],{to:end,from:Math.max(startAge-P.age,0),aria:t(vw[0])+', '+taxLabel,tip:i=>[[avName(),a],['Self-managed ETF',e]].map(([l,d])=>t('{l}: <b>{x}</b> ({lo} to {hi})',{l:t(l),x:eur(d[1][i]),lo:eur(d[0][i]),hi:eur(d[2][i])})).join('<br>')});
+ $('tabs2').innerHTML=[['eur','In euros'],['pct','In %']].map(([k,l])=>`<button type="button" aria-pressed="${k==unit2}" data-u="${k}">${t(l)}</button>`).join('');$('tabs2').querySelectorAll('button').forEach(b=>b.onclick=()=>{unit2=b.dataset.u;draw()});
+ const annuity=P.mode=='annuity';
+ $('lead-title').innerHTML=t(annuity?'Lead in cumulative net payouts by age':'Lead of the AV combo by age')+q(annuity?'Lead in cumulative net payouts by age':'Lead of the AV combo by age');
+ $('lead-valuation-notes').hidden=annuity;$('lead-annuity-note').hidden=!annuity;$('age-remaining-note').hidden=annuity;
+ const pct=unit2=='pct',sp=x=>Math.abs(x)<.05?pc(0,1):(x>0?'+':'')+pc(x/100,1);
+ lines($('c2'),[{d:pct?s.rel:s.diff,c:'var(--av)'}],{to:100,h:270,from:annuity?P.retire_age-P.age:pct?1:0,fmt:pct?v=>(v>0?'+':v<0?'−':'')+num(Math.abs(v))+' %':null,aria:t('AV combo lead by age'),tip:i=>[t('AV combo ahead by: <b>{x}</b>',{x:sgn(s.diff[1][i])+' ('+sp(s.rel[1][i])+')'}),t('80 % range: {lo} to {hi}',pct?{lo:sp(s.rel[0][i]),hi:sp(s.rel[2][i])}:{lo:sgn(s.diff[0][i]),hi:sgn(s.diff[2][i])}),t('AV combo ahead in {p} of simulations',{p:pc(S.p_ahead[i])}),t('Chance to reach this age: {p}',{p:pc(S.survival[i])})].join('<br>')});
+ const rows=[...new Set([P.age+5,P.age+10,P.age+20,62,P.retire_age,75,80,P.plan_end,S.horizon,90,95,100])].filter(a=>a>P.age&&a<=100).sort((a,b)=>a-b);
+ const sub=['Depot value, before tax','Hypothetical liquidation, after tax',annuity?'Paid out, after tax':'Paid out + remaining value, after tax'],grp=[avName(),'Self-managed ETF'];
+ $('tbl').innerHTML=`<table><tr><th></th>${grp.map(g=>`<th class="g gl" colspan="3">${t(g)}</th>`).join('')}<th class="g gl" colspan="3">${t('AV combo ahead by')}</th></tr><tr><th>${t('Your age')}</th>${grp.map(()=>sub.map((x,i)=>`<th class="${i?'':'gl'}">${t(x)}</th>`).join('')).join('')}<th class="gl">€</th><th>%</th><th>${t('in … of simulations')}</th></tr>`+rows.map(a=>{const i=a-P.age,m=n=>eur(s[n][1][i]),milestone=a==P.retire_age?t('Payout starts'):P.mode=='plan'&&a==P.plan_end?t('Plan ends'):annuity&&a==S.horizon?t('Comparison age'):'',lead=s.diff[1][i],leadClass=leadTone(lead);return`<tr class="data-row ${milestone?'milestone':''}"><th scope="row">${a}${milestone?`<span class="age-tag">${milestone}</span>`:''}</th><td class="gl">${m('pkg_pot')}</td><td>${m('pkg_exit')}</td><td class="total-cell"><b>${m(annuity?'av_cash':'av_total')}</b></td><td class="gl">${m('etf_pot')}</td><td>${m('etf_exit')}</td><td class="total-cell"><b>${m(annuity?'etf_cash':'etf_total')}</b></td><td class="gl ${leadClass}">${sgn(s.diff[1][i])}</td><td class="${leadClass}"><b>${sp(s.rel[1][i])}</b></td><td>${pc(S.p_ahead[i])}</td></tr>`}).join('')+'</table>';
+ const payoutNote=$('age-payout-note');payoutNote.hidden=P.mode=='break';
+ payoutNote.innerHTML=P.mode=='annuity'?t('Annuity mode compares cumulative net payouts. Future annuity payments are not a depot balance.'):P.mode=='plan'?t(P.etf_rule=='same_rule'?'By plan end at {a}, all three portfolios have paid out their capital and hold €0. “Paid out + remaining value” then consists entirely of cumulative net payouts. No further payments come from these portfolios.':'By plan end at {a}, the AV-Depot and refund ETF have paid out their capital and hold €0. The self-managed ETF may retain capital when matching net income. “Paid out + remaining value” adds cumulative net payouts to the hypothetical remaining value.',{a:`<strong>${P.plan_end}</strong>`}):'';
+}
+function drawE(){if(!E||!resultParams)return;const P=resultParams;$('sd').innerHTML=[
+ t('<b>Comparison:</b> Each row changes one assumption. The other settings stay as you entered them.'),
+ t('<b>Dots:</b> Each dot shows the AV combo’s lead or shortfall <b>after tax</b> at age {a}. The further apart the dots, the stronger the effect.',{a:`<strong>${E.horizon}</strong>`}),
+ t('<b>Starting point:</b> Your current settings give {p}.',{p:`<strong>${spc(E.base)}</strong>`}),
+ t('<b>Calculation:</b> The selected median return each year. Return uncertainty and market swings are excluded here.')
+].map(text=>`<li>${text}</li>`).join('');
+ const u=uiScale(),el=$('c3'),W=el.clientWidth||700*u,nw=W<600*u,L=(nw?8:262)*u,R=(nw?8:16)*u,rh=(nw?62:42)*u,T=24*u,H=T+E.sens.length*rh+6*u,all=E.sens.flatMap(s=>[s.a.v,s.b.v]).concat(0,E.base),pl=nw?Math.min(118*u,(W-L-R)*.35):165*u,pr=nw?Math.min(108*u,(W-L-R)*.32):125*u,mn=Math.min(...all),mx=Math.max(...all),x=v=>L+pl+(v-mn)/(mx-mn)*(W-L-R-pl-pr);let o=`<line x1="${x(0)}" x2="${x(0)}" y1="${T-4*u}" y2="${H}" stroke="var(--mute)"/><text x="${x(0)-8*u}" y="${12*u}" text-anchor="end">${t('← self-managed ETF ahead')}</text><text x="${x(0)+8*u}" y="${12*u}">${t('AV combo ahead →')}</text>`;
+ E.sens.forEach((s,i)=>{const y=T+i*rh+(nw?40*u:rh/2),[l,h]=s.a.v<=s.b.v?[s.a,s.b]:[s.b,s.a];o+=`<text class="v" x="${nw?L:L-14*u}" y="${nw?y-20*u:y+4*u}" text-anchor="${nw?'start':'end'}" style="font-size:.8125rem">${t(s.name)}${INFO[s.name]?`<tspan class="sq" dx="${6*u}" data-q="${s.name}" tabindex="0" role="button" aria-label="${t('Explain')}: ${t(s.name)}">(?)</tspan>`:''}</text><line x1="${x(l.v)}" x2="${x(h.v)}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>`;
+ for(const[q,an,d]of[[l,'end',-10*u],[h,'start',10*u]])o+=`<circle cx="${x(q.v)}" cy="${y}" r="5.5" fill="var(--${q.v>=0?'sensitivity-positive':'sensitivity-negative'})" stroke="var(--card)" stroke-width="2"><title>${t(s.name)}, ${t(q.label)}: ${spc(q.v)}</title></circle><text x="${x(q.v)+d}" y="${y+4*u}" text-anchor="${an}">${t(q.label)}: ${spc(q.v)}</text>`});
+ el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('Sensitivity of the AV combo lead')}">${o}</svg>`;
+ const near=(a,v)=>a.reduce((b,c,i)=>Math.abs(c-v)<Math.abs(a[b]-v)?i:b,0);
+ const heat=(el,g,fx,fy,vx,vy,xt,yt)=>{const cx=near(g.x,vx),cy=near(g.y,vy);$(el).innerHTML=`<table class="heat"><tr><th></th><th></th><th class="xt" colspan="${g.x.length}">${t(xt)}</th></tr><tr><th></th><th></th>`+g.x.map(v=>`<th>${fx(v)}</th>`).join('')+'</tr>'+g.v.map((r,j)=>`<tr>${j?'':`<th rowspan="${g.y.length}"><div class="yt">${t(yt)}</div></th>`}<th>${fy(g.y[j])}</th>`+r.map((v,i)=>`<td class="${i==cx&&j==cy?'me':''}" style="background:color-mix(in oklab,var(--${v>=0?'av':'neg'}) ${Math.min(Math.abs(v)/.3,1)*62}%,var(--mid))">${spc(v).replace(' %','')}</td>`).join('')+'</tr>').join('')+`</table><p style="font-size:.78125rem;margin:.5rem 0 0">${t('Blue: AV combo ahead. Red: self-managed ETF ahead. Outlined: closest to your settings.')}</p>`};
+ const k=v=>num(v/1000);heat('h1',E.grid_income,k,eur,P.gross,P.stat_pension+P.company_pension+P.rent+P.gig,'Gross salary per year today, in €1,000','Income in retirement per month');heat('h2',E.grid_age,v=>v,v=>pc(v,2),P.age,P.cost_av,'Age when you open the AV-Depot','AV-Depot costs per year')}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S)draw();if(E)drawE()},150)});
+const sidebarResizer=$('sidebar-resizer'),app=document.querySelector('.app');
+function resizeSidebar(width){const max=app.clientWidth*.5, value=Math.max(240,Math.min(max,width));app.style.setProperty('--sidebar-width',`${value}px`);sidebarResizer.setAttribute('aria-valuenow',Math.round(value));dispatchEvent(new Event('resize'))}
+sidebarResizer.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();sidebarResizer.setPointerCapture(e.pointerId)});
+sidebarResizer.addEventListener('pointermove',e=>{if(sidebarResizer.hasPointerCapture(e.pointerId))resizeSidebar(e.clientX-app.getBoundingClientRect().left)});
+sidebarResizer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();resizeSidebar($('sidebar').getBoundingClientRect().width+(e.key==='ArrowLeft'?-20:20))}});
+const setMoney=n=>{P.nominal=n;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m==+n))};
+const THEME_OPTIONS=new Set(['system','dark','light','purple','forest','sage','rose','opal','navy']);
+function setTheme(choice,save=true){const theme=THEME_OPTIONS.has(choice)?choice:'system';document.documentElement.dataset.theme=theme;$('theme-select').value=theme;if(save)try{localStorage.setItem('theme',theme)}catch{}}
+$('theme-select').onchange=()=>setTheme($('theme-select').value);
+setTheme(document.documentElement.dataset.theme,false);
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{setMoney(b.dataset.m=='1');try{localStorage.setItem('amounts',b.dataset.m)}catch{}translate();go()});
+const STATIC=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.innerHTML.trim()]);
+const translate=()=>STATIC.forEach(([e,k])=>{if(e.id!='verdict'||!S)e.innerHTML=t(k)+q(k)});
+function setLang(l){LANG=l;document.documentElement.lang=l;document.title=t('AV-Depot vs. ETF');try{localStorage.setItem('lang',l)}catch{}
+ sidebarResizer.setAttribute('aria-label',t('Resize sidebar'));translate();renderCalculationStatus();document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+ $('err').textContent=$('saved').textContent='';if('age'in P)build();if(S)draw();if(E)drawE()}
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+(async()=>{let l,mo;try{mo=localStorage.getItem('amounts')}catch{}setMoney(mo!='0');try{l=localStorage.getItem('lang')}catch{}if(l!='de'&&l!='en')l=(navigator.language||'').startsWith('de')?'de':'en';
+ try{INFO=await(await fetch('/info.json',{cache:'no-store'})).json()}catch{}try{DE=await(await fetch('/de.json',{cache:'no-store'})).json()}catch{l='en'}setLang(l);
+ try{const d=await(await fetch('/api/defaults',{cache:'no-store'})).json();calculatorVersion=d.calculator_version;G.flatMap(g=>g[2].map(f=>f[0])).forEach(k=>DEF[k]=d.params[k]);DEF.children=d.params.children;P={...structuredClone(DEF),...mine(),nominal:P.nominal}}catch{$('err').textContent=t('Server not reachable. Is uvicorn running?');busy(false);setCalculationState('error');return}
+ inputsReady=true;build();go()})();
+</script></body></html>
