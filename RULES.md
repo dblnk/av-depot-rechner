@@ -92,9 +92,9 @@ In one-step salary mode, general pay adjustments match inflation before and afte
 
 Gross pensions and tax brackets follow inflation in the projection. The statutory pension’s exempt nominal amount remains fixed. Own contributions, AV subsidies and the capital-income allowance remain nominal. Child allowances and Kindergeld used in the tax comparison follow the general tax-indexing convention.
 
-The default return calibration uses 56 annual MSCI World gross USD returns from 1970–2025 and an approximate US inflation adjustment. A real-return prior of 4% with 1.5-point uncertainty combines with those observations to give approximately 4.65% real return and 1.25-point uncertainty. With 2% inflation, the nominal median is about 6.7%. The calculation and observations are in [app/calibration.py](app/calibration.py), with historical return data from [MSCI World annual returns][msci-world]. This is a modelling assumption, not a validated forecast for a particular EUR-denominated ETF.
+The default equity assumptions are a 6.7% median underlying annual return, 1.25 points of variation between simulated futures, and 17% yearly fluctuations within each future. These are two separate sources of variation: futures can have persistently stronger or weaker growth, and each future also has random good and bad years. The simulation section below explains how they fit together and where the defaults come from.
 
-Annual equity volatility defaults to 17%, with fat-tailed shocks. Basiszins starts at 3.2% and drifts around 2.5%. The safer fund has an assumed 2.5% nominal return and 4% volatility. Inflation, market returns and Basiszins are independent. Full distribution details are given below.
+Basiszins starts at 3.2% and moves around a long-run level of 2.5%. The safer fund has an assumed 2.5% median annual return and 4% yearly fluctuations. Its yearly returns and changes in Basiszins are drawn independently of equity returns and of each other. Inflation is a fixed input, 2% by default.
 
 When risk reduction is enabled, all three portfolios follow the same annual equity targets and market paths. The model retains 30% equity during payout. Taxable rebalancing realises gains. Transaction spreads and fees beyond the entered annual cost are omitted.
 
@@ -104,28 +104,61 @@ The comparison assumes the saver follows the selected contribution, refund-inves
 
 ## Simulation method
 
+The calculator creates 10,000 possible futures, one year at a time. A future is one complete sequence of market returns, also called a simulation path. Within each future, the AV-Depot, refund ETF and self-managed ETF experience the same markets, so the comparison reflects their different costs, taxes and payment rules.
 
-The calculator simulates 10,000 market paths in yearly steps. AV, refund ETF and self-managed ETF share the same market path in each simulation. When risk reduction is enabled, they also share the same annual equity targets. Taxes on rebalancing can make their balances diverge.
+### How equity returns are generated
 
-| Quantity | Model |
+The three equity settings work in this order:
+
+1. **Set the centre: “Equity return per year, median”.** The default is 6.7% a year, including dividends, before costs and inflation. This sets the middle of the underlying returns used across futures: higher and lower underlying returns are equally likely.
+2. **Draw one underlying return for each future: “Long-run return: variation between simulated futures”.** Some futures get persistently stronger growth, others weaker. With the defaults of 6.7% and ±1.25 points, about 68% of the underlying returns drawn lie between 5.4% and 8.0%. Each future keeps its underlying return for the whole simulation. This is the centre around which its yearly returns fluctuate, rather than its realised average over a finite period.
+3. **Choose the strength of the yearly swings for each future.** “Yearly return fluctuations within each future” defaults to 17%. The model also allows for uncertainty about this strength: it draws a fluctuation strength once per future, using the 56 historical observations described below. This strength stays fixed within that future.
+4. **Draw a fresh market movement each year.** These independent yearly movements produce good and bad years around that future’s underlying return. The model allows more unusually large movements than a bell curve would, with a cutoff for the most extreme movements. These yearly draws create different sequences even for futures with the same underlying return and fluctuation strength.
+
+Setting variation between futures to zero gives all futures the same underlying return, while yearly swings remain. Setting yearly fluctuations to zero gives each future its own constant annual return, while underlying returns can still differ between futures. Setting both to zero gives all futures the selected median return every year.
+
+The 68% example describes the **underlying returns drawn at the start**, not the range of individual yearly returns or the range of final portfolio values.
+
+### Other variables and portfolio calculations
+
+| Variable | How it is modelled |
 |---|---|
-| Long-run equity return | One log-return draw per path, with a default nominal median of 6.7% and uncertainty of 1.25 percentage points. |
-| Annual equity returns | Default volatility 17%, with Student-t shocks using five degrees of freedom and a cutoff at 4.5 standard deviations. Annual shocks are independent. |
-| Volatility uncertainty | A path-specific volatility estimate based on 56 observations. |
-| Basiszins | Starts at 3.2%, returns towards the editable long-run mean of 2.5%, with persistence 0.85 and annual shocks of 0.8 points. Independent of equities. |
-| Safer fund | Assumed nominal median return 2.5% and volatility 4%. |
-| Inflation | Constant within each calculation, 2% by default. |
-| Taxes, costs, salary and pensions | Determined by the inputs and documented projection assumptions. |
-| Longevity | An illustrative Gompertz curve gives survival estimates. Death is not drawn as part of the market simulation. |
+| Safer fund | Each year gets a new random return, with a median of 2.5% and fluctuation strength of 4%. There is no additional draw of a different underlying return or fluctuation strength for each future. |
+| Basiszins | Starts at 3.2%. Each year it moves partway back towards the editable long-run level, 2.5% by default, plus a new random movement. It is drawn independently of equity and safer-fund returns. |
+| Inflation | Stays fixed within the calculation, at 2% by default. It is not drawn randomly. |
+| Taxes, costs, salary and pensions | Follow the inputs and the projection assumptions described above. They are not drawn randomly. |
+| Life expectancy | A mathematical survival curve gives the chance of reaching each age. The model does not draw an age at death for each simulated market future. |
 
-The long-run return calibration combines historical MSCI World gross USD returns for 1970–2025 with a real-return prior of 4% and 1.5-point uncertainty. An approximate US inflation adjustment gives the historical real-return estimate. The resulting nominal median is about 6.7% at 2% inflation. Data and formulas are in [app/calibration.py](app/calibration.py).
+When risk reduction is enabled, all three portfolios use the same annual equity targets within each future. Taxes on rebalancing can make their balances diverge.
 
-Sensitivity charts, heatmaps and break-even costs use steady annual returns to isolate changes in assumptions. They omit long-run return uncertainty and annual market volatility. They are deterministic comparisons, not Monte Carlo median forecasts.
+### Distribution details
+
+These formulas specify the steps above. A **log return** is `ln(1 + return)`: for example, a 6.7% return becomes `ln(1.067)`. The model adds the underlying growth and yearly movement on this scale, then converts back to an ordinary percentage return.
+
+- **Underlying equity return:** once per future, draw `mu = ln(1 + ret) + mu_sd × Z`, where `Z` follows a standard normal distribution (a bell curve with mean zero and standard deviation one). The defaults are `ret = 0.067` and `mu_sd = 0.0125`. The central 68% range is approximately `exp(ln(1.067) ± 0.0125) − 1`, or 5.4%–8.0%. The displayed ± points setting is applied on the log-return scale, so this range is slightly asymmetric in ordinary percentage returns.
+- **Equity fluctuation strength:** once per future, draw `sig = vol × sqrt(55 / Q)`, where `Q` follows a chi-squared distribution with 55 degrees of freedom. The default `vol` is `0.17`; 55 is the number of historical observations minus one.
+- **Yearly equity movement:** independently each year, draw `z` from a Student-t distribution with five degrees of freedom, multiply by `sqrt(3/5)` to give unit variance before clipping, and clip to the range −4.5 to +4.5. The annual equity return is `exp(mu + sig × z) − 1`.
+- **Safer fund:** each annual return is `exp(ln(1 + safe_ret) + safe_vol × Z) − 1`, with fresh independent normal draws and defaults `safe_ret = 0.025` and `safe_vol = 0.04`.
+- **Basiszins:** the next value is `mean + 0.85 × (current − mean) + 0.008 × Z`, with a fresh independent normal draw each year. The initial value is 0.032 and the default mean is 0.025.
+- **Survival estimates:** an illustrative Gompertz survival curve uses a default most likely age at death of 88. This is not an official cohort life table.
+
+The random draws for the underlying equity return, equity fluctuation strength, annual equity movements, safer-fund returns and Basiszins movements are independent. Equity returns within a future share its underlying return and fluctuation strength; only the annual movements are drawn afresh.
+
+### Where the equity defaults come from
+
+The calibration combines 56 annual MSCI World gross USD returns from 1970–2025 with a starting assumption of 4% real log return and a standard deviation of 1.5 points. This starting assumption is called a prior. Historical log returns are adjusted by an approximate US inflation rate, then combined with the prior according to their estimated precision. The result corresponds to about 4.65% annual return after inflation. Adding 2% inflation gives a nominal median of about 6.7%. The estimated uncertainty on the log-return scale is about 1.25 points.
+
+The calculator uses rounded defaults; changing the inflation input does not automatically recalibrate the equity-return input. Data and formulas are in [app/calibration.py](app/calibration.py), with historical data from [MSCI World annual returns][msci-world]. This is a modelling assumption, not a validated forecast for a particular EUR-denominated ETF.
+
+### Simplified calculations in the comparison charts
+
+Sensitivity charts, heatmaps and break-even costs use the selected median return every year. They leave out both variation in underlying returns between futures and yearly market swings, so that the effect of changing one assumption is easier to see. Their starting result can therefore differ from the median result of the main simulation.
 
 ## Interpreting comparisons
 
+The calculator first compares the strategies **within each future**: it subtracts the self-managed ETF result from the AV combo result. It then sorts these 10,000 differences and reports their middle value, the median, in the headline, tables and lead graph. Percentage leads also compare results from the same future.
 
-Each strategy lead is calculated as AV minus ETF within a shared market path, then aggregated. Percentage leads use the ETF outcome from that same path. The headline, tables and lead graph use the median of these paired differences. A displayed lead therefore need not equal the difference between two displayed median balances. Combined AV balances are aggregated from AV plus refund ETF before taking medians.
+Each displayed portfolio balance has its own median. Subtracting two displayed median balances can therefore give a different number from the displayed median lead: the middle result need not come from the same future. For the AV combo, the model adds the AV-Depot and refund ETF balances within each future before finding the median.
 
 For payout plans, total after-tax value is cumulative net payouts plus hypothetical liquidation value of any remaining portfolios. Received payouts earn no further investment return. A plan using the same withdrawal rule for all portfolios pays out all remaining capital by the selected end age.
 
